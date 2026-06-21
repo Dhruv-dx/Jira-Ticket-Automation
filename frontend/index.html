@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMAP® Session Notes Exporter</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-name">OMAP<sup>®</sup></span>
+        <span class="brand-sub">by AltaDX</span>
+      </div>
+      <nav class="nav">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Session Exporter
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1>Session Notes Exporter</h1>
+          <p>Pull Jira tickets by Organization ID and download as Excel</p>
+        </div>
+      </header>
+
+      <!-- Form card -->
+      <div class="card form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="org-id">Organization ID</label>
+            <input
+              id="org-id"
+              type="text"
+              placeholder="e.g. 344"
+              autocomplete="off"
+              onkeydown="if(event.key==='Enter') processOrg()"
+            />
+          </div>
+          <div class="form-group">
+            <label for="date-from">From Date <span class="optional">(optional)</span></label>
+            <input id="date-from" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="date-to">To Date <span class="optional">(optional)</span></label>
+            <input id="date-to" type="date" />
+          </div>
+          <div class="form-group form-group--btn">
+            <label>&nbsp;</label>
+            <button id="process-btn" class="btn-primary" onclick="processOrg()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Excel
+            </button>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner hidden"></div>
+      </div>
+
+      <!-- Progress steps -->
+      <div id="progress-section" class="card hidden">
+        <h2 class="card-title">Processing</h2>
+        <div class="steps">
+          <div class="step" id="step-jira">
+            <div class="step-icon pending"></div>
+            <div class="step-body">
+              <div class="step-name">Fetching Jira tickets</div>
+              <div class="step-detail" id="step-jira-detail"></div>
+              <pre class="step-log" id="log-jira"></pre>
+            </div>
+          </div>
+          <div class="step" id="step-mongo">
+            <div class="step-icon pending"></div>
+            <div class="step-body">
+              <div class="step-name">Resolving session URLs</div>
+              <div class="step-detail" id="step-mongo-detail"></div>
+              <pre class="step-log" id="log-mongo"></pre>
+            </div>
+          </div>
+          <div class="step" id="step-excel">
+            <div class="step-icon pending"></div>
+            <div class="step-body">
+              <div class="step-name">Ready to download</div>
+              <div class="step-detail" id="step-excel-detail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div id="results-section" class="card hidden">
+        <div class="results-header">
+          <h2 class="card-title">Results</h2>
+          <span id="results-count" class="badge"></span>
+          <button id="download-btn" class="btn-primary btn-sm" onclick="downloadExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Excel
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Session ID</th>
+                <th>Session URL</th>
+                <th>Note</th>
+                <th>Root Cause</th>
+                <th>Recommended Fix</th>
+                <th>Fixed</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
